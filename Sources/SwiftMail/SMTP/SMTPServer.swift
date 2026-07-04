@@ -266,7 +266,7 @@ public actor SMTPServer {
      */
     func executeHandlerOnly<T: Sendable, HandlerType: SMTPCommandHandler>(
         handlerType: HandlerType.Type,
-        timeoutSeconds: Int = 5
+        timeoutSeconds: Int = 30
     ) async throws -> T where HandlerType.ResultType == T {
         guard let channel = channel else {
             throw SMTPError.connectionFailed("Not connected to SMTP server")
